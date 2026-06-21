@@ -8,14 +8,10 @@ import (
 )
 
 func main() {
-	h := dns.HandlerFunc(func(w dns.ResponseWriter, r *dns.Msg) {
-		m := new(dns.Msg)
-		m.SetReply(r)
-		_ = w.WriteMsg(m)
-	})
+	h := dns.HandlerFunc(server.Handle)
 
-	srv := server.New(":5353", h)
-	log.Println("DNS server listening on :5353 (udp)")
+	srv := server.New(":8053", h)
+	log.Println("DNS server listening on :8053 (udp)")
 	if err := srv.ListenAndServe(); err != nil {
 		log.Fatalf("server error: %v", err)
 	}
